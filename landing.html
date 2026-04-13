@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перенос Telegram канала в MAX за 1 час | TGtoMAX.PRO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A28;
+            --secondary: #004E89;
+            --success: #2ECC71;
+            --text-dark: #1A1A1A;
+            --text-light: #666;
+            --bg-light: #F8F9FA;
+            --border: #E0E0E0;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER / HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #003d6b 100%);
+            color: var(--white);
+            padding: 40px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 107, 53, 0.15);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: slideUp 0.6s ease-out 0.1s backwards;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: slideUp 0.6s ease-out 0.2s backwards;
+        }
+
+        .cta-primary {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            animation: slideUp 0.6s ease-out 0.3s backwards;
+        }
+
+        .cta-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== BENEFITS SECTION ===== */
+        .benefits {
+            padding: 50px 20px;
+            background: var(--white);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .benefit-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== PROBLEM SECTION (PMPHS) ===== */
+        .problem-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+            padding: 50px 20px;
+        }
+
+        .problem-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .problem-section h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        .problem-list {
+            list-style: none;
+        }
+
+        .problem-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .problem-list li:last-child {
+            border-bottom: none;
+        }
+
+        .problem-list strong {
+            color: #d9534f;
+        }
+
+        /* ===== SOLUTION SECTION ===== */
+        .solution {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .solution h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .solution-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .solution-text ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .solution-text li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .solution-text li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .solution-image {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            height: 300px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .solution-image {
+                height: 200px;
+            }
+        }
+
+        /* ===== PROCESS SECTION ===== */
+        .process {
+            background: var(--bg-light);
+            padding: 50px 20px;
+        }
+
+        .process-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .process h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .step {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+
+        .step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .step p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FEATURES CHECKLIST ===== */
+        .features {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-text h4 {
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing {
+            background: linear-gradient(135deg, var(--secondary), #003d6b);
+            color: var(--white);
+            padding: 50px 20px;
+        }
+
+        .pricing-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .price-card:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .price-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .price-period {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .price-list {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .price-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .price-list li:last-child {
+            border-bottom: none;
+        }
+
+        .cta-secondary {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .cta-secondary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ===== SOCIAL PROOF ===== */
+        .social-proof {
+            background: var(--white);
+            padding: 50px 20px;
+        }
+
+        .social-proof-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .social-proof h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .testimonial p {
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-author {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+            padding: 50px 20px;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-light);
+        }
+
+        .faq-toggle {
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        /* ===== FOOTER CTA ===== */
+        .footer-cta {
+            background: linear-gradient(135deg, var(--secondary) 0%, #003d6b 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .footer-cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .footer-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .button-group button {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .benefits-grid,
+            .pricing-grid,
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group button {
+                width: 100%;
+            }
+
+            .solution-grid {
+                gap: 30px;
+            }
+
+            .features-grid {
+                gap: 15px;
+            }
+        }
+
+        /* ===== FORM MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s ease;
+        }
+
+        .close {
+            color: var(--text-light);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .guarantee {
+            background: #e8f5e9;
+            border-left: 4px solid var(--success);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .guarantee strong {
+            color: var(--success);
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Перенесите канал Telegram в MAX за 1 час</h1>
+            <p class="subtitle">Без потери контента, без ручной работы, без рисков</p>
+            <div class="price-tag">От 1500 рублей</div>
+            <button class="cta-primary" onclick="openModal('contact-form')">Заказать перенос</button>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits">
+        <h2>Почему выбирают нас</h2>
+        <p class="section-subtitle">Быстро, безопасно, профессионально</p>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>За 1 час</h3>
+                <p>Срочно переносим каналы днём и ночью. Оперативность как приоритет</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <h3>Всё сохраняется</h3>
+                <p>Переносим посты, фото, видео, документы с полным форматированием</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Оплата по факту</h3>
+                <p>Платите только после успешного переноса. Ноль риска для вас</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🔄</div>
+                <h3>Автопостинг</h3>
+                <p>После переноса настраиваем синхронизацию новых постов из ТГ в МАХ</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💬</div>
+                <h3>Открываем комментарии</h3>
+                <p>Включаем функцию комментариев в MAX для полноценного взаимодействия</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🛠️</div>
+                <h3>Помощь с каналом</h3>
+                <p>Помогаем создать открытый канал в MAX с оформлением</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM SECTION -->
+    <section class="problem-section">
+        <div class="problem-content">
+            <h2>Почему это нужно прямо сейчас</h2>
+            <ul class="problem-list">
+                <li>
+                    <span>📵</span>
+                    <div>
+                        <strong>Telegram становится нестабильным</strong> — Роскомнадзор ограничивает скорость, загрузка медиа идёт с задержками. Нужна страховка.
+                    </div>
+                </li>
+                <li>
+                    <span>👥</span>
+                    <div>
+                        <strong>MAX растёт экспоненциально</strong> — уже 55 млн ежедневно активных. Ваша аудитория частично уже там.
+                    </div>
+                </li>
+                <li>
+                    <span>⏰</span>
+                    <div>
+                        <strong>Годы контента теряются впустую</strong> — ручной перенос 500+ постов займёт месяцы. Начать нужно вчера.
+                    </div>
+                </li>
+                <li>
+                    <span>💡</span>
+                    <div>
+                        <strong>Конкуренты уже делают это</strong> — те, кто двигается быстро, захватывают аудиторию на новой платформе.
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section class="solution">
+        <h2>Как мы это делаем</h2>
+        <div class="solution-grid">
+            <div class="solution-text">
+                <h3>Полный процесс за пару часов</h3>
+                <ul>
+                    <li>Загружаем весь архив ваших постов в MAX</li>
+                    <li>Сохраняем текст, фото, видео, документы в оригинальном качестве</li>
+                    <li>Восстанавливаем хронологический порядок</li>
+                    <li>Открываем комментарии для взаимодействия</li>
+                    <li>Настраиваем автопостинг для новых публикаций</li>
+                    <li>Проверяем всё, готово к запуску</li>
+                </ul>
+                <p style="margin-top: 20px; color: var(--text-light);">Работаем как с открытыми, так и с закрытыми каналами Telegram</p>
+            </div>
+            <div class="solution-image">
+                📊→📱
+            </div>
+        </div>
+        
+        <div class="guarantee">
+            <strong>✓ Гарантия результата</strong>
+            Если что-то не понравилось — полный возврат денег. Без вопросов, без условий.
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="process">
+        <div class="process-container">
+            <h2>Процесс переноса за 4 шага</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Оставляете заявку</h3>
+                    <p>Указываете канал Telegram и требования</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Мы готовим канал MAX</h3>
+                    <p>Создаём или оптимизируем ваш канал</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Переносим контент</h3>
+                    <p>Загружаем архив за 1-2 часа</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Платите и запускаете</h3>
+                    <p>Оплата только за готовый результат</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES CHECKLIST -->
+    <section class="features">
+        <h2>Что входит в услугу</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Полный перенос архива</h4>
+                    <p>Все посты от первого до последнего</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Медиа в оригинальном качестве</h4>
+                    <p>Фото и видео без сжатия и потерь</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Сохранение форматирования</h4>
+                    <p>Тексты, подписи, ссылки как в оригинале</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Настройка автопостинга</h4>
+                    <p>Новые посты идут в MAX автоматически</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Включение комментариев</h4>
+                    <p>Полная интеграция и взаимодействие</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Техническая поддержка</h4>
+                    <p>Помощь с вопросами после переноса</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Работаем с открытыми и закрытыми каналами</h4>
+                    <p>Неважно, какой тип вашего канала</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <div class="feature-text">
+                    <h4>Помощь с созданием канала</h4>
+                    <p>Если канала в MAX ещё нет</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing">
+        <div class="pricing-container">
+            <h2>Прозрачные цены</h2>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Малый</h3>
+                    <div class="price-amount">1500₽</div>
+                    <div class="price-period">За перенос до 100 постов</div>
+                    <ul class="price-list">
+                        <li>✓ Полный перенос архива</li>
+                        <li>✓ Все медиа и форматирование</li>
+                        <li>✓ Настройка автопостинга</li>
+                        <li>✓ Открытие комментариев</li>
+                        <li>✓ Срок: 1-2 часа</li>
+                    </ul>
+                    <button class="cta-secondary" onclick="openModal('contact-form')">Заказать</button>
+                </div>
+                <div class="price-card">
+                    <h3>Стандарт</h3>
+                    <div class="price-amount">2500₽</div>
+                    <div class="price-period">За перенос до 500 постов</div>
+                    <ul class="price-list">
+                        <li>✓ Полный перенос архива</li>
+                        <li>✓ Все медиа и форматирование</li>
+                        <li>✓ Настройка автопостинга</li>
+                        <li>✓ Открытие комментариев</li>
+                        <li>✓ Помощь с каналом</li>
+                        <li>✓ Срок: 2-3 часа</li>
+                    </ul>
+                    <button class="cta-secondary" onclick="openModal('contact-form')">Заказать</button>
+                </div>
+                <div class="price-card">
+                    <h3>Premium</h3>
+                    <div class="price-amount">5000₽</div>
+                    <div class="price-period">Неограниченный перенос</div>
+                    <ul class="price-list">
+                        <li>✓ Полный перенос любого объёма</li>
+                        <li>✓ Все медиа в лучшем качестве</li>
+                        <li>✓ Настройка автопостинга</li>
+                        <li>✓ Включение комментариев</li>
+                        <li>✓ Помощь с оформлением</li>
+                        <li>✓ Приоритетная поддержка</li>
+                    </ul>
+                    <button class="cta-secondary" onclick="openModal('contact-form')">Заказать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="social-proof">
+        <div class="social-proof-container">
+            <h2>Что говорят наши клиенты</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Перенесли канал за 2 часа! Я ожидал намного больше возни. Всё работает идеально, комментарии открыты, автопостинг настроен. Спасибо!"</p>
+                    <div class="testimonial-author">— Петр Д., блогер</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Отличный сервис! Мы уже в MAX, но просто боялись потерять архив. Ребята гарантировали оплату по факту и не подвели. Честно говоря, не ожидала такого качества."</p>
+                    <div class="testimonial-author">— Анна Л., продакт-менеджер</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Для компании это была необходимость. Telegram уж очень тормозит. Они сделали всё быстро, теперь весь контент красивый в MAX. Оплатили и забыли о проблеме."</p>
+                    <div class="testimonial-author">— Игорь К., CEO стартапа</div>
+                </div>
+            </div>
+
+            <div class="trust-badges">
+                <div class="badge">
+                    <div class="badge-icon">🔒</div>
+                    Ваши данные защищены
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">⚡</div>
+                    Быстро как свет
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">💯</div>
+                    100% результат
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">📞</div>
+                    24/7 поддержка
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="faq-container">
+            <h2>Часто задаваемые вопросы</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Сколько времени займёт перенос?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Зависит от объёма. Малый канал (до 100 постов) — 1-2 часа. Средний (до 500) — 2-3 часа. Большие каналы (500+) — обсуждаем индивидуально. Срочные переносы готовим быстрее.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Все ли посты будут перенесены?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Да, переносим все посты целиком, включая текст, фото, видео, документы, ссылки и форматирование. Медиа загружается в оригинальном качестве без сжатия.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Как это работает? Нужно ли мне что-то делать?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Просто оставляете заявку и даёте нам ссылку на канал. Мы делаем всё остальное. Вам нужно только согласовать детали и подготовить канал MAX (если его ещё нет, мы поможем создать).</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>А если что-то пойдёт не так?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Гарантия полного возврата денег, если результат не устроит. Но этого не происходит — мы работаем на результат. После переноса вся ответственность на нас, оплачиваете только готовый результат.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Как будет работать автопостинг?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>После успешного переноса настраиваем синхронизацию: публикуете пост в Telegram — через несколько минут он автоматически появляется в MAX. Работает 24/7 без вашего участия.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Можно ли перенести закрытый канал?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Да, переносим как открытые, так и закрытые каналы Telegram. Для закрытого нужно будет дать нам доступ администратора на время переноса (отозвать после завершения).</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>А если у меня ещё нет канала в MAX?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Помогаем создать. Это входит в стоимость. Подготовим канал, добавим оформление, всё оптимизируем под лучшую загрузку контента.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Открытие комментариев что это такое?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>В MAX после переноса мы включаем функцию комментариев в вашем канале. Это значит, что подписчики смогут оставлять комментарии к вашим постам, как в Telegram. Полноценное взаимодействие с аудиторией.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <section class="footer-cta">
+        <div class="footer-cta-content">
+            <h2>Готовы перенести канал?</h2>
+            <p>Заказать перенос просто — одна заявка, оплата по факту, результат за 1-3 часа</p>
+            <div class="button-group">
+                <button class="cta-primary" onclick="openModal('contact-form')">Оставить заявку</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="#" onclick="openModal('contact-form'); return false;">Контакты</a>
+            <a href="#" onclick="openModal('contact-form'); return false;">Условия</a>
+            <a href="#" onclick="openModal('contact-form'); return false;">Политика конфиденциальности</a>
+        </div>
+        <p>&copy; 2026 TGtoMAX.PRO. Перенос каналов Telegram в MAX. Все права защищены.</p>
+    </footer>
+
+    <!-- CONTACT FORM MODAL -->
+    <div id="contact-form" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('contact-form')">&times;</span>
+            <h2 style="margin-bottom: 25px; color: var(--text-dark);">Оставить заявку на перенос</h2>
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" required placeholder="Иван Петров">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label for="channel">Ссылка на канал Telegram</label>
+                    <input type="text" id="channel" name="channel" required placeholder="https://t.me/your_channel">
+                </div>
+                <div class="form-group">
+                    <label for="message">Комментарий (опционально)</label>
+                    <textarea id="message" name="message" placeholder="Расскажите о вашем канале, сколько постов, есть ли ограничения..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить заявку</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--text-light);">
+                Мы свяжемся с вами в течение 1 часа
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Form submission
+        function submitForm(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Здесь можно отправить данные на сервер
+            console.log('Form submitted:', data);
+            
+            // Показываем сообщение об успехе
+            alert('Спасибо! Мы получили вашу заявку и свяжемся с вами в течение часа.');
+            closeModal('contact-form');
+            event.target.reset();
+        }
+
+        // Smooth scroll to sections
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
